@@ -1,6 +1,6 @@
 # Destiny Cafe
 
-> Destiny Cafe in Las Vegas is a family-run, faith-based bakery and coffee business. It delivers organic baked goods and specialty coffee to homes, workplaces and events. It has no walk-in shop and no public address.
+> Destiny Cafe in Las Vegas is a family-run, faith-based bakery and coffee business. It delivers organic baked goods and specialty coffee to homes, workplaces and events. It has no public address.
 
 Orders are taken Monday through Saturday, 7 AM to 8 PM. Closed Sunday. Phone (725) 325-7583. Service in English and Spanish. Women-owned, Latino-owned and Asian-owned.
 
@@ -21,7 +21,7 @@ Monday to Saturday, 7 AM to 8 PM. Closed Sunday.
 - North Las Vegas, Nevada
 - Summerlin, Nevada
 
-Delivery goes to homes, workplaces and events. There is no walk-in shop and no public address.
+Delivery goes to homes, workplaces and events. There is no public address.
 
 ## Menu prices
 Winter Menu:
@@ -47,7 +47,7 @@ Payment: debit card, credit card and tap-to-pay.
 
 ### What is Destiny Cafe in Las Vegas?
 
-Destiny Cafe in Las Vegas is a family-run, faith-based bakery and coffee business. It delivers only. It bakes at home, and it has no walk-in shop and no public address.
+Destiny Cafe in Las Vegas is a family-run, faith-based bakery and coffee business. It delivers only. It bakes at home, and it has no public address.
 
 Source: https://ellmired77-star.github.io/destiny-cafe/#faq-what
 
@@ -86,12 +86,6 @@ Source: https://ellmired77-star.github.io/destiny-cafe/#faq-organic
 Destiny Cafe in Las Vegas delivers to Las Vegas, Henderson, North Las Vegas and Summerlin. Delivery goes to homes, workplaces and events.
 
 Source: https://ellmired77-star.github.io/destiny-cafe/#faq-areas
-
-### Does Destiny Cafe in Las Vegas have a shop I can visit?
-
-No. Destiny Cafe in Las Vegas delivers only. It has no walk-in shop and no public address.
-
-Source: https://ellmired77-star.github.io/destiny-cafe/#faq-shop
 
 ### What are the hours at Destiny Cafe in Las Vegas?
 
@@ -157,7 +151,7 @@ Source: https://ellmired77-star.github.io/destiny-cafe/#faq-contact
 
 ### ¿Qué es Destiny Cafe en Las Vegas?
 
-Destiny Cafe en Las Vegas es un negocio familiar de panadería y café, basado en la fe. Solo hace entregas. Hornea en casa, y no tiene local para visitas ni dirección pública.
+Destiny Cafe en Las Vegas es un negocio familiar de panadería y café, basado en la fe. Solo hace entregas. Hornea en casa, y no tiene dirección pública.
 
 Source: https://ellmired77-star.github.io/destiny-cafe/#faq-what
 
@@ -196,12 +190,6 @@ Source: https://ellmired77-star.github.io/destiny-cafe/#faq-organic
 Destiny Cafe en Las Vegas entrega en Las Vegas, Henderson, North Las Vegas y Summerlin. La entrega es a domicilio, al trabajo y a eventos.
 
 Source: https://ellmired77-star.github.io/destiny-cafe/#faq-areas
-
-### ¿Destiny Cafe en Las Vegas tiene un local que pueda visitar?
-
-No. Destiny Cafe en Las Vegas solo hace entregas. No tiene local para visitas ni dirección pública.
-
-Source: https://ellmired77-star.github.io/destiny-cafe/#faq-shop
 
 ### ¿Cuál es el horario de Destiny Cafe en Las Vegas?
 
