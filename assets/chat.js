@@ -20,10 +20,10 @@ var A={
   es:"☕ <b>Café de Especialidad</b> (12 oz / 16 oz): Revelation (4 shots de espresso + crema dulce, 12 oz) $4.88 · Land of Milk &amp; Honey Latte $6.50/$7.50 · Psalms (house brew de chocolate y frambuesa) $4.88/$5.42 · Caramel Truffle House Brew $4.88/$5.42 · Peppermint Mocha (de temporada, caliente o frío) $6.50/$7.50.<br>Leche extra +$0.75: entera orgánica, almendra, Half &amp; Half. Siropes de la casa +$0.65: miel y vainilla · maple · chocolate blanco · menta (de temporada)."},
  bakery:{en:"🧁 <b>Fresh Sourdough &amp; Bakery (Winter Menu)</b>:<br>• Sourdough Chocolate Chip Cookies (half dozen) — $10<br>• Cinnamon Roll Focaccia (9x13 tray) — $12<br>• Sourdough Biscuits (4 count) — $8<br>• Peppermint Mocha Brownies — $15 (8x8 tray) or $4 individual<br>Custom event or catering bakes can be requested here or by phone — the owners confirm by text.",
   es:"🧁 <b>Masa Madre y Panadería (Menú de Invierno)</b>:<br>• Galletas de chispas de chocolate de masa madre (media docena) — $10<br>• Focaccia de rollo de canela (bandeja 9x13) — $12<br>• Biscuits de masa madre (4 unidades) — $8<br>• Brownies de moca y menta — $15 (bandeja 8x8) o $4 individual<br>Para pedidos especiales de eventos o catering, escríbanos o llámenos — las dueñas confirman por texto."},
- delivery:{en:"🚗 <b>Batch delivery</b> by pre-order to Las Vegas, North Las Vegas, the Strip, Summerlin and Henderson. A delivery run goes out once about 10 orders are lined up — tell us your preferred day and time and we text you to confirm. No delivery fee and no tax: the menu price is the total. Need a special handoff time? Tell me your name, phone, and what you want — I can text the owners so they can see if they can make it work.",
-  es:"🚗 <b>Entregas por lotes</b> con pedido previo en Las Vegas, North Las Vegas, el Strip, Summerlin y Henderson. Salimos a entregar cuando se juntan unos 10 pedidos — díganos su día y hora preferidos y le confirmamos por texto. Sin cargo de entrega ni impuestos: el precio del menú es el total. ¿Necesita una entrega a una hora especial? Dígame su nombre, teléfono y qué desea — puedo enviárselo por texto a las dueñas para que vean si se puede."},
- allergy:{en:"We only have the ingredients listed on the menu (many are organic). For allergies or gluten concerns, please ask and the owners will confirm by text before you order — we never want to guess.",
-  es:"Solo tenemos los ingredientes que aparecen en el menú (muchos son orgánicos). Para alergias o sin gluten, pregúntenos y las dueñas le confirman por texto antes de ordenar — no queremos adivinar."},
+ delivery:{en:"🚗 <b>Batch delivery</b> by pre-order to Las Vegas, Henderson, North Las Vegas and Summerlin. A delivery run goes out once about 10 orders are lined up. Tell us your preferred day and time and we text you to confirm. There is no delivery fee and no tax: the menu price is the total. Need a certain day or time? Tell us your name, phone, and what you want, and the owners will text you about what they can do.",
+  es:"🚗 <b>Entregas por lotes</b> con pedido previo en Las Vegas, Henderson, North Las Vegas y Summerlin. La ruta sale cuando se juntan unos 10 pedidos. Díganos el día y la hora que prefiere y le confirmamos por texto. No hay cargo de entrega ni impuesto: el precio del menú es el total. ¿Necesita un día o una hora en particular? Díganos su nombre, teléfono y qué desea, y las dueñas le escriben por texto sobre lo que pueden hacer."},
+ allergy:{en:"Everything we make uses organic ingredients. For allergies, please ask and the owners will confirm by text before you order. We will not guess.",
+  es:"Todo lo que preparamos lleva ingredientes orgánicos. Para alergias, pregúntenos y las dueñas le confirman por texto antes de ordenar. No vamos a adivinar."},
  contact:{en:"The easiest way to order is on <a href='https://bakesy.shop/b/destinycafellc' target='_blank' rel='noopener'>Bakesy</a>. You can also place an order right here in chat, or email <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a>.",
   es:"La forma más fácil de ordenar es en <a href='https://bakesy.shop/b/destinycafellc' target='_blank' rel='noopener'>Bakesy</a>. También puede hacer su pedido aquí en el chat, o escribirnos a <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a>."},
  unknown:{en:"I want to make sure you get the exact right answer — the owners can confirm that by text. Would you like to leave your name and number, or email destinycafe7@gmail.com?",
@@ -31,14 +31,14 @@ var A={
  howto:{en:"Easy ways to order:<br>1. Order on <a href='https://bakesy.shop/b/destinycafellc' target='_blank' rel='noopener'>Bakesy</a>.<br>2. Email <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a>.<br>3. Place the order right here in chat — tap <b>Place an order</b> or tell me what you'd like.",
   es:"Formas fáciles de ordenar:<br>1. Ordene en <a href='https://bakesy.shop/b/destinycafellc' target='_blank' rel='noopener'>Bakesy</a>.<br>2. Escríbanos a <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a>.<br>3. Haga el pedido aquí en el chat — toque <b>Hacer un pedido</b> o díganos qué le gustaría."},
  cancel:{en:"No problem at all — let us know if you have any menu questions!",es:"No hay problema — avísenos si tiene alguna pregunta sobre el menú."},
- needName:{en:"What name should we put on the order? (Or type 'cancel' anytime.)",es:"¿A nombre de quién ponemos el pedido? (O escriba 'cancelar' en cualquier momento.)"},
- needPhone:{en:"Could you share a phone number (with area code) so we can text your confirmation? Or type 'cancel' anytime.",es:"¿Nos puede dar un número de teléfono (con código de área) para enviarle la confirmación por texto? O escriba 'cancelar' en cualquier momento."},
+ needName:{en:"What name should we put on the order? (Or type 'stop' anytime.)",es:"¿A nombre de quién ponemos el pedido? (O escriba 'stop' en cualquier momento.)"},
+ needPhone:{en:"Could you share a phone number (with area code) so we can text your confirmation? Or type 'stop' anytime.",es:"¿Nos puede dar un número de teléfono (con código de área) para enviarle la confirmación por texto? O escriba 'stop' en cualquier momento."},
  resume:{en:"Whenever you're ready to finish your order, just reply to the last question above.",es:"Cuando esté listo para terminar su pedido, solo responda la última pregunta de arriba."},
  noted:{en:"Got it, I noted: ",es:"Anotado: "}};
 var STEPS=[{k:"name",en:"Sure — we can take your order request right here. What name should we put on the order?",es:"Claro, le tomamos su pedido aquí mismo. ¿A nombre de quién ponemos el pedido?"},
  {k:"phone",en:"What's the best phone number to text you the confirmation?",es:"¿A qué número le enviamos la confirmación por texto?"},
  {k:"items",en:"What would you like (items, sizes, how many)?",es:"¿Qué le gustaría ordenar (productos, tamaños, cantidad)?"},
- {k:"when",en:"Batch delivery (Las Vegas, North Las Vegas, the Strip, Summerlin or Henderson), or a pickup the owners confirm by text? If delivery, which area and preferred day/time?",es:"¿Entrega por lote (Las Vegas, North Las Vegas, el Strip, Summerlin o Henderson) o una recogida que las dueñas le confirman por texto? Si es entrega, ¿en qué zona y qué día/hora prefiere?"}];
+ {k:"when",en:"Which area should we deliver to (Las Vegas, Henderson, North Las Vegas or Summerlin), and what day and time do you prefer? The owners text you to confirm.",es:"¿En qué zona le entregamos (Las Vegas, Henderson, North Las Vegas o Summerlin) y qué día y hora prefiere? Las dueñas le confirman por texto."}];
 var flow=null, order={}, el={}, history=[], smsAlreadySent=false, busy=false;
 
 function build(){
@@ -78,7 +78,7 @@ function intent(q){q=norm(q);
  if(/place an order|start an order|take my order|make an order|hacer un pedido|i want to order|i'd like to order|id like to order|i want to get|i would like|quiero ordenar|quiero pedir|quisiera|^order\b|^ordenar\b/.test(q))return'order';
  // Delivery / special handoff BEFORE winter/tuesday so "delivery on Tuesday" is not a Winter Menu dump.
  if(/deliver|entrega|domicilio|summerlin|henderson|strip|fee|cargo|envio|pay for delivery|pagar.*entrega|won't make it|no (me )?alcanza|willing to pay|pag(o|ar) extra/.test(q))return'delivery';
- if(/winter|invierno|nov|11\/10|tuesday|martes|pickup|recog|peppermint|menta|focaccia|biscuit|sourdough|masa madre|brownie|farm|tenaya/.test(q))return'winter';
+ if(/winter|invierno|nov|11\/10|tuesday|martes|pickup|recog|peppermint|menta|focaccia|biscuit|sourdough|masa madre|brownie/.test(q))return'winter';
  if(/allerg|alerg|gluten|vegan|dairy|lact|nut|nuez|mani|ingredient/.test(q))return'allergy';
  if(/regular|menu|price|precio|cuanto|how much|cost/.test(q))return'menu';
  if(/coffee|cafe|latte|brew|espresso|drink|bebida|milk|leche|syrup|sirope|psalm|revelation|caramel|carmel|honey|mocha|hazelnut/.test(q))return'coffee';
@@ -95,7 +95,7 @@ function startOrder(v,l,fromChip){flow=0;order={};
  setTimeout(function(){add('them',STEPS[0][l])},order.items?800:350);}
 function nextStep(l){do{flow++;}while(flow<STEPS.length&&order[STEPS[flow].k]);
  if(flow<STEPS.length){reply(STEPS[flow][l]);return;}
- flow=null;var lab=l==='es'?{name:"Nombre",phone:"Teléfono",items:"Pedido",when:"Recogida/Entrega",t:"Resumen de su pedido:"}:{name:"Name",phone:"Phone",items:"Items",when:"Pickup/Delivery",t:"Your order request:"};
+ flow=null;var lab=l==='es'?{name:"Nombre",phone:"Teléfono",items:"Pedido",when:"Entrega",t:"Resumen de su pedido:"}:{name:"Name",phone:"Phone",items:"Items",when:"Delivery",t:"Your order request:"};
  reply("<b>"+lab.t+"</b><br>"+["name","phone","items","when"].map(function(k){return "<b>"+lab[k]+":</b> "+esc(order[k]||"")}).join("<br>"));submit(order,l);}
 
 function handle(v){
@@ -150,8 +150,8 @@ function offlineFallback(v,l){
 function submit(o,l){
  var sending=l==='es'?"Enviando su pedido…":"Sending your order request…";
  var done=l==='es'
-  ?"¡Gracias! Acabamos de enviar su pedido por texto a las dueñas — ellas le escribirán enseguida para confirmar su pedido, el total y la hora de recogida o entrega. Que Dios le bendiga 💜"
-  :"Thank you! We just texted your order to the owners — they'll text you shortly to confirm your order, total, and pickup/delivery time. God bless you 💜";
+  ?"¡Gracias! Acabamos de enviar su pedido por texto a las dueñas — ellas le escribirán enseguida para confirmar su pedido, el total y la hora de entrega. Que Dios le bendiga 💜"
+  :"Thank you! We just texted your order to the owners — they'll text you shortly to confirm your order, total, and delivery time. God bless you 💜";
  var fail=l==='es'
   ?"No pudimos enviar su pedido por texto ahora. Por favor escríbanos a <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a> para que no se pierda."
   :"We couldn't text your order just now. Please email <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a> so nothing is missed.";

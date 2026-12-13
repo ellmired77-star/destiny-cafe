@@ -76,11 +76,10 @@ function renderForm(){
  html+='</fieldset>';
  html+='<fieldset><legend><span class="en">Custom Order / Event / Special Request</span><span class="es">Pedido Especial / Evento / Solicitud</span></legend>'+
   '<textarea id="dc-custom" rows="3" placeholder="e.g. 3 brownie trays for a Friday event · catering"></textarea></fieldset>';
- html+='<fieldset><legend><span class="en">Pickup or Delivery</span><span class="es">Recogida o Entrega</span></legend>'+
-  '<label class="dc-radio"><input type="radio" name="fulfill" value="pickup"> <span class="en">Pickup (the cafe will confirm the day, time and place by text)</span><span class="es">Recogida (las dueñas confirman el día, la hora y el lugar por texto)</span></label>'+
-  '<label class="dc-radio"><input type="radio" name="fulfill" value="delivery" checked> <span class="en">Batch Delivery (LV / NLV / Strip / Summerlin / Henderson)</span><span class="es">Entrega por lote (LV / NLV / Strip / Summerlin / Henderson)</span></label>'+
-  '<label class="dc-radio"><input type="radio" name="fulfill" value="custom"> <span class="en">Custom Date / Special Delivery Request</span><span class="es">Fecha especial / Entrega especial</span></label>'+
-  '<input id="dc-when-extra" placeholder="Area + preferred day/time (if delivery or custom)"></fieldset>';
+ html+='<fieldset><legend><span class="en">Delivery</span><span class="es">Entrega</span></legend>'+
+  '<label class="dc-radio"><input type="radio" name="fulfill" value="delivery" checked> <span class="en">Batch delivery (Las Vegas, Henderson, North Las Vegas or Summerlin)</span><span class="es">Entrega por lote (Las Vegas, Henderson, North Las Vegas o Summerlin)</span></label>'+
+  '<label class="dc-radio"><input type="radio" name="fulfill" value="custom"> <span class="en">Custom date or special delivery request</span><span class="es">Fecha especial o entrega especial</span></label>'+
+  '<input id="dc-when-extra" placeholder="Area and preferred day and time"></fieldset>';
  html+='<fieldset><legend><span class="en">Your Info</span><span class="es">Sus Datos</span></legend>'+
   '<input id="dc-name" required placeholder="Name / Nombre">'+
   '<input id="dc-phone" required type="tel" placeholder="Phone with area code / Teléfono">'+
@@ -125,10 +124,9 @@ function buildItemsSummary(){
  return {items:lines.join('; '), kind:kind};
 }
 function fulfillWhen(){
- var v=(document.querySelector('input[name="fulfill"]:checked')||{}).value||'pickup';
+ var v=(document.querySelector('input[name="fulfill"]:checked')||{}).value||'delivery';
  var extra=(document.getElementById('dc-when-extra').value||'').trim();
- if(v==='pickup')return 'Pickup — cafe will confirm day, time and place by text'+(extra?' · '+extra:'');
- if(v==='delivery')return 'Batch delivery'+(extra?' · '+extra:' · area/time not given yet');
+ if(v==='delivery')return 'Batch delivery'+(extra?' · '+extra:' · area and time not given yet');
  return 'Custom / special delivery request'+(extra?' · '+extra:'');
 }
 function submitOrder(){

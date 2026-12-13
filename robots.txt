@@ -1,3 +1,6 @@
+# Destiny Cafe
+# Plain-text facts: https://ellmired77-star.github.io/destiny-cafe/llms.txt
+
 User-agent: *
 Allow: /
 
