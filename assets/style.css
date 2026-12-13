@@ -128,13 +128,23 @@ html:not(.es) .dc-order-form .es{display:none!important}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:1.4rem;color:var(--gold)}
 .faq-item[open] summary::after{content:"–"}
-.faq-item p{margin:0;padding:0 22px 18px;color:#4d4153}
+.faq-intro{max-width:860px;margin:0 0 14px}
+.faq-item summary{line-height:1.35}
+.faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.faq-item p{margin:0;padding:0 22px 18px;color:#4d4153;overflow-wrap:anywhere}
+.faq-item a{overflow-wrap:anywhere}
 .biz{max-width:860px}
 .biz-dl{display:grid;grid-template-columns:170px 1fr;gap:10px 18px;margin:0}
 .biz-dl dt{font-weight:800;color:var(--plum2)}
 .biz-dl dd{margin:0}
 .biz-dl a{color:var(--plum)}
-@media (max-width:520px){.biz-dl{grid-template-columns:1fr;gap:2px}.biz-dl dd{margin-bottom:10px}}
+@media (max-width:520px){
+  .biz-dl{grid-template-columns:1fr;gap:2px}.biz-dl dd{margin-bottom:10px}
+  /* Keep question text, the + control, and answers clear of the fixed chat button. */
+  .faq-item summary{font-size:1rem;padding:16px 78px 16px 16px}
+  .faq-item summary::after{right:52px}
+  .faq-item p{padding:0 60px 16px 16px;font-size:1.02rem}
+}
 
 /* 2026-11-17: icon-only chat button on narrow screens, plus bottom padding so FAQ and footer text are not covered */
 @media (max-width: 520px) {
