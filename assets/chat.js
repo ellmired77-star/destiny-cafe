@@ -53,6 +53,7 @@ function build(){
 function relabel(){var t=T[L()];el.launch.querySelector('.dc-lt').textContent=t.launch;el.launch.setAttribute('aria-label',t.launch);
  el.win.setAttribute('aria-label',t.title);el.win.querySelector('.dc-t').textContent=t.title;el.win.querySelector('.dc-s').textContent=t.sub;
  el.win.querySelector('.dc-x').setAttribute('aria-label',t.close);el.in.placeholder=t.ph;el.in.setAttribute('aria-label',t.ph);
+ el.win.querySelector('.dc-head img').alt=L()==='es'?'Logotipo de Destiny Cafe':'Destiny Cafe logo';
  el.win.querySelector('.dc-send').textContent=t.send;var bd=el.win.querySelector('.dc-badge');bd.textContent='';bd.style.display='none';chips();}
 function chips(){var t=T[L()];el.chips.innerHTML='';t.chips.forEach(function(c){var x=document.createElement('button');x.type='button';x.textContent=c;x.onclick=function(){if(!busy)handle(c)};el.chips.appendChild(x);});}
 function add(who,html){var m=document.createElement('div');m.className='dc-m dc-'+who;m.innerHTML=html;el.msgs.appendChild(m);el.msgs.scrollTop=el.msgs.scrollHeight;history.push({role:who==='me'?'user':'assistant',text:m.textContent});return m;}
