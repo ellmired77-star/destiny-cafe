@@ -142,7 +142,9 @@ function submitOrder(){
  }
  if(!API){
   status.className='dc-order-status err';
-  status.innerHTML='Order form is not connected yet. Call <a href="'+TELH+'">'+TEL+'</a>.';
+  status.innerHTML=L()==='es'
+    ?'No se pudo enviar. Llame al <a href="'+TELH+'">'+TEL+'</a> para que no se pierda.'
+    :'Couldn\'t send. Please call <a href="'+TELH+'">'+TEL+'</a> so nothing is missed.';
   return;
  }
  status.className='dc-order-status';
