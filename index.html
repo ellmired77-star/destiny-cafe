@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/logo.png?v=20261117">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261213b">
+<link rel="stylesheet" href="assets/style.css?v=20261229c">
 <style>html.es .en,html:not(.es) .es{display:none!important}</style>
 <script type="application/ld+json">
 {
@@ -901,16 +901,41 @@
 </div>
 <footer><div class="w">
   <p><b>Destiny Cafe</b> · Las Vegas, NV · <a href="tel:+17253257583">(725) 325-7583</a> · <a href="mailto:destinycafe7@gmail.com">destinycafe7@gmail.com</a></p>
-  <p><a href="https://bakesy.shop/b/destinycafellc" target="_blank" rel="noopener">Order on Bakesy</a> · <a href="https://www.instagram.com/destinycafe7/" target="_blank" rel="noopener">Instagram @destinycafe7</a> · <a href="https://share.google/B2iZsC2voHcQIyLdz" target="_blank" rel="noopener">Google</a> · <a href="https://g.page/r/CUkc7CTI1rJIEBM/review" target="_blank" rel="noopener"><span class="en">Leave a Google review</span><span class="es">Deje una reseña en Google</span></a></p>
+  <p><a href="https://bakesy.shop/b/destinycafellc" target="_blank" rel="noopener"><span class="en">Order on Bakesy</span><span class="es">Ordene en Bakesy</span></a> · <a href="https://www.instagram.com/destinycafe7/" target="_blank" rel="noopener">Instagram @destinycafe7</a> · <a href="https://share.google/B2iZsC2voHcQIyLdz" target="_blank" rel="noopener">Google</a> · <a href="https://g.page/r/CUkc7CTI1rJIEBM/review" target="_blank" rel="noopener"><span class="en">Leave a Google review</span><span class="es">Deje una reseña en Google</span></a></p>
   <p><span class="en">Pre-order only · batch delivery · Stay blessed 💜</span><span class="es">Solo por pedido previo · entregas por lotes · Que Dios le bendiga 💜</span></p>
 </div></footer>
 
 <script>window.DESTINY_CHAT_API_URL="https://never-miss-owner-text.ell-mired77.workers.dev";</script>
-<script src="assets/order.js?v=20261213b"></script>
-<script src="assets/chat.js?v=20261213b"></script>
+<script src="assets/order.js?v=20261229c"></script>
+<script src="assets/chat.js?v=20261229c"></script>
 <script>
+function applyPageLang(l){var es=l==='es';
+ document.title=es?'Destiny Cafe en Las Vegas · Panadería orgánica y café a domicilio':'Destiny Cafe in Las Vegas · Organic Bakery and Coffee Delivery';
+ var lang=document.querySelector('.lang'); if(lang)lang.setAttribute('aria-label',es?'Idioma':'Language');
+ var setAlt=function(sel,en,sp){document.querySelectorAll(sel).forEach(function(el){el.alt=es?sp:en;});};
+ setAlt('a.brand img','Destiny Cafe logo','Logotipo de Destiny Cafe');
+ setAlt('img.logo','Destiny Cafe','Destiny Cafe');
+ setAlt('img.winter-img','Destiny Cafe Winter Menu: Sourdough Chocolate Chip Cookies, half dozen, $10; Cinnamon Roll Focaccia, 9x13 tray, $12; Sourdough Biscuits, 4 count, $8; Peppermint Mocha Brownies, 8x8 tray $15 or individual $4','Menú de Invierno de Destiny Cafe: galletas de chispas de chocolate de masa madre, media docena, $10; focaccia de rollo de canela, bandeja 9x13, $12; biscuits de masa madre, 4 unidades, $8; brownies peppermint mocha, bandeja 8x8 $15 o individual $4');
+ setAlt('img.menu-sheet','Destiny Cafe official coffee menu: Revelation $4.88; Land of Milk and Honey Latte $6.50 and $7.50; Psalms $4.88 and $5.42; Caramel Truffle House Brew $4.88 and $5.42; Peppermint Mocha $6.50 and $7.50; milk add-on $0.75; housemade syrups $0.65','Menú oficial de café de Destiny Cafe: Revelation $4.88; Land of Milk & Honey Latte $6.50 y $7.50; Psalms $4.88 y $5.42; Caramel Truffle House Brew $4.88 y $5.42; Peppermint Mocha $6.50 y $7.50; leche extra $0.75; siropes de la casa $0.65');
+ setAlt('img[src="assets/sourdough-biscuits.jpg"]','Four sourdough biscuits from Destiny Cafe, baked on a tray','Cuatro biscuits de masa madre de Destiny Cafe, horneados en una bandeja');
+ setAlt('img[src="assets/house-brew-cupcake.jpg"]','House Brew coffee with a blueberry lemon cupcake','Café House Brew con un cupcake de arándano y limón');
+ setAlt('img[src="assets/vanilla-bean-cookies.jpg"]','Vanilla bean chocolate chip cookies','Galletas de chispas de chocolate con vainilla');
+ setAlt('img[src="assets/strawberry-crinkles.jpg"]','Strawberry crinkle cookies','Galletas crinkle de fresa');
+ setAlt('img[src="assets/event-table.jpg"]','Destiny Cafe treats on a tiered stand at an event','Dulces de Destiny Cafe en un soporte de varios niveles en un evento');
+ setAlt('img[src="assets/client-love.jpg"]','A happy customer\'s iced latte and strawberry crinkles from Destiny Cafe','Latte frío y galletas crinkle de fresa de un cliente feliz de Destiny Cafe');
+ setAlt('#flyer-lb img','Destiny Cafe Winter Menu','Menú de Invierno de Destiny Cafe');
+ setAlt('#coffee-lb img','Destiny Cafe Coffee Menu','Menú de café de Destiny Cafe');
+ var setAria=function(sel,en,sp){document.querySelectorAll(sel).forEach(function(el){el.setAttribute('aria-label',es?sp:en);});};
+ setAria('button.flyer-btn:not(.sheet-btn)','Winter Menu','Menú de Invierno');
+ setAria('button.sheet-btn','Coffee menu','Menú de café');
+ setAria('#flyer-lb','Winter Menu','Menú de Invierno');
+ setAria('#coffee-lb','Coffee Menu','Menú de café');
+ setAria('#flyer-lb .lb-x','Close','Cerrar');
+ setAria('#coffee-lb .lb-x','Close','Cerrar');
+}
 function setLang(l){document.documentElement.classList.toggle('es',l==='es');document.documentElement.lang=l;
  document.getElementById('b-en').classList.toggle('on',l==='en');document.getElementById('b-es').classList.toggle('on',l==='es');
+ applyPageLang(l);
  try{localStorage.setItem('dc-lang',l)}catch(e){}}
 function openFlyer(e){if(e)e.preventDefault();document.getElementById('flyer-lb').classList.add('open');document.body.style.overflow='hidden';}
 function closeFlyer(){document.getElementById('flyer-lb').classList.remove('open');document.body.style.overflow='';}

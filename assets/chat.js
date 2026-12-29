@@ -1,7 +1,3 @@
-/* Destiny Cafe Chat — white-labeled typed chat (EN / ES).
- * When DESTINY_CHAT_API_URL points at never-miss-owner-text, EVERY message goes to
- * POST /chat. Structured /order still available as backup.
- * Offline / network-error fallback uses local canned answers (delivery checked BEFORE tuesday). */
 (function(){
 var CHAT_API_URL = window.DESTINY_CHAT_API_URL || "";
 var TEL="(725) 325-7583", TELH="tel:+17253257583";
@@ -9,10 +5,10 @@ var L=function(){return document.documentElement.classList.contains('es')?'es':'
 var T={
  en:{title:"Destiny Cafe · Order & Menu Help",sub:"We reply in English or Spanish",ph:"Write a message…",send:"Send",launch:"Chat with Destiny Cafe",close:"Close chat",
   hello:"Hi, welcome to Destiny Cafe! God bless you 💜 How can we help — the Winter Menu, our regular menu, delivery, or placing an order?",
-  chips:["Winter Menu","Regular Menu & Prices","How batch delivery works","Place an order"],preview:"Preview mode — order requests are not sent yet"},
+  chips:["Winter Menu","Regular Menu & Prices","How batch delivery works","Place an order"]},
  es:{title:"Destiny Cafe · Ayuda con su Pedido",sub:"Le atendemos en español o inglés",ph:"Escriba su mensaje…",send:"Enviar",launch:"Escríbale a Destiny Cafe",close:"Cerrar chat",
   hello:"¡Hola, bienvenido a Destiny Cafe! Que Dios le bendiga 💜 ¿En qué le podemos ayudar: el Menú de Invierno, el menú regular, las entregas o hacer un pedido?",
-  chips:["Menú de Invierno","Menú Regular y Precios","Cómo funcionan las entregas","Hacer un pedido"],preview:"Modo de vista previa — los pedidos aún no se envían"}};
+  chips:["Menú de Invierno","Menú Regular y Precios","Cómo funcionan las entregas","Hacer un pedido"]}};
 var A={
  winter:{en:"❄️ <b>Winter Menu — available to order now</b>:<br>• Sourdough Chocolate Chip Cookies (half dozen) — $10<br>• Cinnamon Roll Focaccia (9x13 tray) — $12<br>• Sourdough Biscuits (4 count) — $8<br>• Peppermint Mocha Brownies — $15 (8x8 tray) or $4 individual<br>• Peppermint Mocha (housemade peppermint syrup) — 12 oz $6.50 · 16 oz $7.50, hot or iced<br>The easiest way to order is on <a href='https://bakesy.shop/b/destinycafellc' target='_blank' rel='noopener'>Bakesy</a>. I can also take your order right here, or you can email <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a>.",
   es:"❄️ <b>Menú de Invierno — ya puede ordenar</b>:<br>• Galletas de chispas de chocolate de masa madre (media docena) — $10<br>• Focaccia de rollo de canela (bandeja 9x13) — $12<br>• Biscuits de masa madre (4 unidades) — $8<br>• Brownies de moca y menta — $15 (bandeja 8x8) o $4 individual<br>• Peppermint Mocha (sirope de menta de la casa) — 12 oz $6.50 · 16 oz $7.50, caliente o frío<br>La forma más fácil de ordenar es en <a href='https://bakesy.shop/b/destinycafellc' target='_blank' rel='noopener'>Bakesy</a>. También le tomo su pedido aquí mismo, o puede escribirnos a <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a>."},
@@ -57,7 +53,8 @@ function build(){
 function relabel(){var t=T[L()];el.launch.querySelector('.dc-lt').textContent=t.launch;el.launch.setAttribute('aria-label',t.launch);
  el.win.setAttribute('aria-label',t.title);el.win.querySelector('.dc-t').textContent=t.title;el.win.querySelector('.dc-s').textContent=t.sub;
  el.win.querySelector('.dc-x').setAttribute('aria-label',t.close);el.in.placeholder=t.ph;el.in.setAttribute('aria-label',t.ph);
- el.win.querySelector('.dc-send').textContent=t.send;var bd=el.win.querySelector('.dc-badge');bd.textContent=CHAT_API_URL?'':t.preview;bd.style.display=CHAT_API_URL?'none':'';chips();}
+ el.win.querySelector('.dc-head img').alt=L()==='es'?'Logotipo de Destiny Cafe':'Destiny Cafe logo';
+ el.win.querySelector('.dc-send').textContent=t.send;var bd=el.win.querySelector('.dc-badge');bd.textContent='';bd.style.display='none';chips();}
 function chips(){var t=T[L()];el.chips.innerHTML='';t.chips.forEach(function(c){var x=document.createElement('button');x.type='button';x.textContent=c;x.onclick=function(){if(!busy)handle(c)};el.chips.appendChild(x);});}
 function add(who,html){var m=document.createElement('div');m.className='dc-m dc-'+who;m.innerHTML=html;el.msgs.appendChild(m);el.msgs.scrollTop=el.msgs.scrollHeight;history.push({role:who==='me'?'user':'assistant',text:m.textContent});return m;}
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -76,7 +73,7 @@ function intent(q){q=norm(q);
  if(/^(cancel|never ?mind|stop|exit|no thanks|no thank you|cancelar|nada)\b/.test(q))return'cancel';
  if(/\b(how|where|can i|could i|como|donde|puedo)\b.*\b(order|pedido|ordenar|pre-?order|buy|comprar)|ordering work|order online|se ordena/.test(q))return'howto';
  if(/place an order|start an order|take my order|make an order|hacer un pedido|i want to order|i'd like to order|id like to order|i want to get|i would like|quiero ordenar|quiero pedir|quisiera|^order\b|^ordenar\b/.test(q))return'order';
- // Delivery / special handoff BEFORE winter/tuesday so "delivery on Tuesday" is not a Winter Menu dump.
+
  if(/deliver|entrega|domicilio|summerlin|henderson|strip|fee|cargo|envio|pay for delivery|pagar.*entrega|won't make it|no (me )?alcanza|willing to pay|pag(o|ar) extra/.test(q))return'delivery';
  if(/winter|invierno|nov|11\/10|tuesday|martes|pickup|recog|peppermint|menta|focaccia|biscuit|sourdough|masa madre|brownie/.test(q))return'winter';
  if(/allerg|alerg|gluten|vegan|dairy|lact|nut|nuez|mani|ingredient/.test(q))return'allergy';
@@ -102,7 +99,7 @@ function handle(v){
  add('me',esc(v));
  var l=L();
  if(CHAT_API_URL){smartChat(v,l);return;}
- // Offline fallback (preview / no Worker URL)
+
  var q=norm(v),chip=CHIPS[q],i=chip||intent(v);
  if(i==='cancel'){flow=null;order={};reply(A.cancel[l]);return;}
  if(flow!==null){var k=STEPS[flow].k,digits=v.replace(/\D/g,'').length,words=q.split(/\s+/).length;
@@ -155,8 +152,7 @@ function submit(o,l){
  var fail=l==='es'
   ?"No pudimos enviar su pedido por texto ahora. Por favor escríbanos a <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a> para que no se pierda."
   :"We couldn't text your order just now. Please email <a href='mailto:destinycafe7@gmail.com'>destinycafe7@gmail.com</a> so nothing is missed.";
- if(!CHAT_API_URL){console.info('[Destiny Chat] preview mode — would POST to CHAT_API_URL/order:',o);
-  reply(done+"<br><small class='dc-note'>"+(l==='es'?"(Vista previa: al publicar, este pedido se enviará por texto a las dueñas.)":"(Preview: once published, this request is texted to the owners.)")+"</small>",1);return;}
+ if(!CHAT_API_URL){reply(fail,1);return;}
  reply(sending);
  fetch(CHAT_API_URL+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:l,kind:(o&&o.kind)||'order',order:o,page:location.href,website:''})})
   .then(function(r){if(r.ok)smsAlreadySent=true;reply(r.ok?done:fail,1)}).catch(function(){reply(fail,1)});}

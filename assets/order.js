@@ -1,4 +1,3 @@
-/* Destiny Cafe on-site Order & Custom Order form — posts to never-miss-owner-text /order */
 (function(){
 var API = window.DESTINY_CHAT_API_URL || "";
 var TEL="(725) 325-7583", TELH="tel:+17253257583";
@@ -20,6 +19,32 @@ var COFFEE=[
 var MILKS=[{id:'',en:'No milk add-on',es:'Sin leche extra',price:0},{id:'whole',en:'Organic Whole +$0.75',es:'Entera orgánica +$0.75',price:0.75},{id:'almond',en:'Almond +$0.75',es:'Almendra +$0.75',price:0.75},{id:'hh',en:'Half & Half +$0.75',es:'Half & Half +$0.75',price:0.75}];
 var SYRUPS=[{id:'',en:'No syrup add-on',es:'Sin sirope extra',price:0},{id:'hv',en:'Honey Vanilla +$0.65',es:'Miel y vainilla +$0.65',price:0.65},{id:'maple',en:'Maple +$0.65',es:'Maple +$0.65',price:0.65},{id:'wc',en:'White Chocolate +$0.65',es:'Chocolate blanco +$0.65',price:0.65},{id:'pep',en:'Peppermint +$0.65',es:'Menta +$0.65',price:0.65}];
 var qty={}, coffee={};
+function labelOf(item){return L()==='es'?item.es:item.en}
+function applyOrderLang(){
+ var es=L()==='es';
+ var close=document.getElementById('dc-order-x');
+ if(close)close.setAttribute('aria-label',es?'Cerrar':'Close');
+ var custom=document.getElementById('dc-custom');
+ if(custom)custom.placeholder=es?'p. ej. 3 bandejas de brownies para un evento el viernes · catering':'e.g. 3 brownie trays for a Friday event · catering';
+ var when=document.getElementById('dc-when-extra');
+ if(when)when.placeholder=es?'Zona y día y hora preferidos':'Area and preferred day and time';
+ var name=document.getElementById('dc-name');
+ if(name)name.placeholder=es?'Nombre':'Name';
+ var phone=document.getElementById('dc-phone');
+ if(phone)phone.placeholder=es?'Teléfono con código de área':'Phone with area code';
+ var notes=document.getElementById('dc-notes');
+ if(notes)notes.placeholder=es?'Notas / alergias (opcional)':'Notes / allergies (optional)';
+ document.querySelectorAll('select[data-milk]').forEach(function(sel){
+  MILKS.forEach(function(m,i){if(sel.options[i])sel.options[i].textContent=labelOf(m);});
+ });
+ document.querySelectorAll('select[data-syrup]').forEach(function(sel){
+  SYRUPS.forEach(function(m,i){if(sel.options[i])sel.options[i].textContent=labelOf(m);});
+ });
+ document.querySelectorAll('button[data-act],button[data-cact]').forEach(function(b){
+  var add=(b.dataset.act||b.dataset.cact)==='+';
+  b.setAttribute('aria-label',es?(add?'Agregar':'Quitar'):(add?'Add':'Remove'));
+ });
+}
 
 function money(n){return '$'+(Math.round(n*100)/100).toFixed(2)}
 function total(){
@@ -45,6 +70,7 @@ function buildModal(){
  var d=document.createElement('div');
  d.id='dc-order-lb';d.className='lb dc-order-lb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.innerHTML='<div class="lb-in dc-order-in"><button type="button" class="lb-x" id="dc-order-x" aria-label="Close">×</button>'+
+
   '<h2 class="dc-order-title"><span class="en">Order &amp; Custom Order</span><span class="es">Pedido y Pedido Especial</span></h2>'+
   '<p class="dc-order-sub"><span class="en">Build your order here — the owners get a text right away and text you back to confirm &amp; arrange payment.</span><span class="es">Arme su pedido aquí — las dueñas reciben un texto de inmediato y le escriben para confirmar y coordinar el pago.</span></p>'+
   '<form id="dc-order-form" class="dc-order-form"></form></div>';
@@ -60,18 +86,19 @@ function renderForm(){
  BAKERY.forEach(function(i){
   qty[i.id]=qty[i.id]||0;
   html+='<div class="dc-row" data-id="'+i.id+'"><div class="dc-row-t"><b class="en">'+i.en+'</b><b class="es">'+i.es+'</b><span>'+money(i.price)+'</span></div>'+
-   '<div class="dc-qty"><button type="button" data-act="-" data-id="'+i.id+'">−</button><span id="q-'+i.id+'">0</span><button type="button" data-act="+" data-id="'+i.id+'">+</button></div></div>';
+   '<div class="dc-qty"><button type="button" data-act="-" data-id="'+i.id+'">−</button><span id="q-'+i.id+'">'+(qty[i.id]||0)+'</span><button type="button" data-act="+" data-id="'+i.id+'">+</button></div></div>';
  });
  html+='</fieldset>';
  html+='<fieldset><legend><span class="en">Specialty Coffee</span><span class="es">Café de Especialidad</span></legend>';
  COFFEE.forEach(function(i){
   coffee[i.id]=coffee[i.id]||{q:0,size:'12',milk:'',syrup:''};
-  var sizes=i.p16==null?'<span class="dc-chip on">12 oz</span>':'<label class="dc-chip"><input type="radio" name="sz-'+i.id+'" value="12" checked> 12 oz</label><label class="dc-chip"><input type="radio" name="sz-'+i.id+'" value="16"> 16 oz</label>';
+  var c=coffee[i.id];
+  var sizes=i.p16==null?'<span class="dc-chip on">12 oz</span>':'<label class="dc-chip"><input type="radio" name="sz-'+i.id+'" value="12"'+(c.size!=='16'?' checked':'')+'> 12 oz</label><label class="dc-chip"><input type="radio" name="sz-'+i.id+'" value="16"'+(c.size==='16'?' checked':'')+'> 16 oz</label>';
   html+='<div class="dc-row coffee" data-cid="'+i.id+'"><div class="dc-row-t"><b class="en">'+i.en+'</b><b class="es">'+i.es+'</b><span>'+money(i.p12)+(i.p16!=null?' / '+money(i.p16):'')+'</span></div>'+
-   '<div class="dc-qty"><button type="button" data-cact="-" data-id="'+i.id+'">−</button><span id="cq-'+i.id+'">0</span><button type="button" data-cact="+" data-id="'+i.id+'">+</button></div>'+
+   '<div class="dc-qty"><button type="button" data-cact="-" data-id="'+i.id+'">−</button><span id="cq-'+i.id+'">'+(coffee[i.id].q||0)+'</span><button type="button" data-cact="+" data-id="'+i.id+'">+</button></div>'+
    '<div class="dc-opts">'+sizes+
-   '<select data-milk="'+i.id+'">'+MILKS.map(function(m){return '<option value="'+m.id+'"><span class="en">'+m.en+'</span></option>'}).join('')+'</select>'+
-   '<select data-syrup="'+i.id+'">'+SYRUPS.map(function(m){return '<option value="'+m.id+'">'+m.en+'</option>'}).join('')+'</select></div></div>';
+   '<select data-milk="'+i.id+'">'+MILKS.map(function(m){return '<option value="'+m.id+'">'+labelOf(m)+'</option>'}).join('')+'</select>'+
+   '<select data-syrup="'+i.id+'">'+SYRUPS.map(function(m){return '<option value="'+m.id+'">'+labelOf(m)+'</option>'}).join('')+'</select></div></div>';
  });
  html+='</fieldset>';
  html+='<fieldset><legend><span class="en">Custom Order / Event / Special Request</span><span class="es">Pedido Especial / Evento / Solicitud</span></legend>'+
@@ -90,7 +117,14 @@ function renderForm(){
   '<p class="dc-alt"><span class="en">Or call </span><span class="es">O llame al </span><a href="'+TELH+'">'+TEL+'</a></p>'+
   '<div id="dc-order-status" class="dc-order-status" hidden></div>';
  f.innerHTML=html;
- // Fix milk/syrup option labels for ES via rebuild on lang - keep EN labels in select for simplicity; OK for v1
+ COFFEE.forEach(function(i){
+  var c=coffee[i.id]||{};
+  var milk=f.querySelector('select[data-milk="'+i.id+'"]');
+  var syrup=f.querySelector('select[data-syrup="'+i.id+'"]');
+  if(milk)milk.value=c.milk||'';
+  if(syrup)syrup.value=c.syrup||'';
+ });
+
  f.onclick=function(e){
   var b=e.target.closest('button'); if(!b)return;
   if(b.dataset.act){var id=b.dataset.id;qty[id]=Math.max(0,(qty[id]||0)+(b.dataset.act==='+'?1:-1));document.getElementById('q-'+id).textContent=qty[id];refreshTotal();}
@@ -103,8 +137,10 @@ function renderForm(){
   if(t.dataset.syrup){coffee[t.dataset.syrup].syrup=t.value;refreshTotal();}
  };
  f.onsubmit=function(e){e.preventDefault();submitOrder();};
+ applyOrderLang();
  refreshTotal();
 }
+new MutationObserver(applyOrderLang).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 function buildItemsSummary(){
  var lines=[], kind='order';
  BAKERY.forEach(function(i){if(qty[i.id])lines.push(qty[i.id]+' x '+i.en+' ('+money(i.price)+')');});
@@ -143,7 +179,9 @@ function submitOrder(){
  }
  if(!API){
   status.className='dc-order-status err';
-  status.innerHTML='Order form is not connected yet. Call <a href="'+TELH+'">'+TEL+'</a>.';
+  status.innerHTML=L()==='es'
+    ?'No se pudo enviar. Llame al <a href="'+TELH+'">'+TEL+'</a> para que no se pierda.'
+    :'Couldn\'t send. Please call <a href="'+TELH+'">'+TEL+'</a> so nothing is missed.';
   return;
  }
  status.className='dc-order-status';
