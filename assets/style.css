@@ -47,7 +47,7 @@ footer{background:var(--plum2);color:#f1e7f5;padding:36px 0;text-align:center;fo
 .reel figcaption{padding:10px 12px;font-weight:700;color:var(--plum2);font-size:.92rem}
 @media (max-width:820px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.reel{scroll-snap-align:start}}
 section{scroll-margin-top:70px}
-/* Destiny Cafe Chat */
+
 .dc-launch{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--plum);color:#fff;border:3px solid var(--gold);border-radius:999px;padding:12px 20px;font:800 1rem Nunito,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(74,35,90,.35)}
 .dc-launch.hide{display:none}.dc-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,155,53,.3)}
 .dc-win{position:fixed;right:20px;bottom:20px;z-index:61;width:380px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 40px);display:none;flex-direction:column;background:var(--cream);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(43,33,48,.35);border:1px solid var(--line)}
@@ -78,7 +78,7 @@ section{scroll-margin-top:70px}
 @media (max-width:820px){nav a{margin-left:10px;font-size:.88rem}.lang{margin-left:10px}.brand span{font-size:1rem}.lb .btn{flex:none}}
 @media (max-width:400px){.brand span{display:none}}
 
-/* On-site Order & Custom Order modal */
+
 .dc-order-lb .dc-order-in{background:var(--cream);border-radius:22px;padding:22px 18px 18px;max-width:min(560px,96vw);max-height:calc(100vh - 24px);overflow:auto;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .dc-order-title{margin:0 28px 6px 0;font-size:1.55rem;color:var(--plum2)}
 .dc-order-sub{margin:0 0 14px;color:#6d5f73;font-size:.95rem}
@@ -107,7 +107,7 @@ section{scroll-margin-top:70px}
 html.es .dc-order-form .en{display:none!important}
 html:not(.es) .dc-order-form .es{display:none!important}
 
-/* 2026-11-17 refresh: official menu sheets, item photo, reviews */
+
 .winter-img,.menu-sheet{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 6px 20px rgba(30,60,120,.18);margin:6px 0 4px}
 .flyer-btn{border:0;background:none;padding:0;cursor:pointer;width:100%}
 .sheet-btn{margin-top:14px}
@@ -120,7 +120,7 @@ html:not(.es) .dc-order-form .es{display:none!important}
 .review footer{font-weight:800;color:var(--plum2);font-size:.9rem}
 @media (max-width:820px){.reviews{grid-template-columns:1fr}}
 
-/* 2026-11-17 9:40 PM: business details + FAQ */
+
 .faq{display:grid;gap:12px;max-width:860px}
 .faq-h{margin:28px 0 12px;color:var(--plum2)}
 .faq-item{padding:0}
@@ -140,13 +140,13 @@ html:not(.es) .dc-order-form .es{display:none!important}
 .biz-dl a{color:var(--plum)}
 @media (max-width:520px){
   .biz-dl{grid-template-columns:1fr;gap:2px}.biz-dl dd{margin-bottom:10px}
-  /* Keep question text, the + control, and answers clear of the fixed chat button. */
+
   .faq-item summary{font-size:1rem;padding:16px 78px 16px 16px}
   .faq-item summary::after{right:52px}
   .faq-item p{padding:0 60px 16px 16px;font-size:1.02rem}
 }
 
-/* 2026-11-17: icon-only chat button on narrow screens, plus bottom padding so FAQ and footer text are not covered */
+
 @media (max-width: 520px) {
   .dc-launch {
     width: 52px;

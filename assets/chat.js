@@ -1,7 +1,3 @@
-/* Destiny Cafe Chat — white-labeled typed chat (EN / ES).
- * When DESTINY_CHAT_API_URL points at never-miss-owner-text, EVERY message goes to
- * POST /chat. Structured /order still available as backup.
- * Offline / network-error fallback uses local canned answers (delivery checked BEFORE tuesday). */
 (function(){
 var CHAT_API_URL = window.DESTINY_CHAT_API_URL || "";
 var TEL="(725) 325-7583", TELH="tel:+17253257583";
@@ -76,7 +72,7 @@ function intent(q){q=norm(q);
  if(/^(cancel|never ?mind|stop|exit|no thanks|no thank you|cancelar|nada)\b/.test(q))return'cancel';
  if(/\b(how|where|can i|could i|como|donde|puedo)\b.*\b(order|pedido|ordenar|pre-?order|buy|comprar)|ordering work|order online|se ordena/.test(q))return'howto';
  if(/place an order|start an order|take my order|make an order|hacer un pedido|i want to order|i'd like to order|id like to order|i want to get|i would like|quiero ordenar|quiero pedir|quisiera|^order\b|^ordenar\b/.test(q))return'order';
- // Delivery / special handoff BEFORE winter/tuesday so "delivery on Tuesday" is not a Winter Menu dump.
+
  if(/deliver|entrega|domicilio|summerlin|henderson|strip|fee|cargo|envio|pay for delivery|pagar.*entrega|won't make it|no (me )?alcanza|willing to pay|pag(o|ar) extra/.test(q))return'delivery';
  if(/winter|invierno|nov|11\/10|tuesday|martes|pickup|recog|peppermint|menta|focaccia|biscuit|sourdough|masa madre|brownie/.test(q))return'winter';
  if(/allerg|alerg|gluten|vegan|dairy|lact|nut|nuez|mani|ingredient/.test(q))return'allergy';
@@ -102,7 +98,7 @@ function handle(v){
  add('me',esc(v));
  var l=L();
  if(CHAT_API_URL){smartChat(v,l);return;}
- // Offline fallback (preview / no Worker URL)
+
  var q=norm(v),chip=CHIPS[q],i=chip||intent(v);
  if(i==='cancel'){flow=null;order={};reply(A.cancel[l]);return;}
  if(flow!==null){var k=STEPS[flow].k,digits=v.replace(/\D/g,'').length,words=q.split(/\s+/).length;

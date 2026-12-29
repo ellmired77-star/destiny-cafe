@@ -1,4 +1,3 @@
-/* Destiny Cafe on-site Order & Custom Order form — posts to never-miss-owner-text /order */
 (function(){
 var API = window.DESTINY_CHAT_API_URL || "";
 var TEL="(725) 325-7583", TELH="tel:+17253257583";
@@ -90,7 +89,7 @@ function renderForm(){
   '<p class="dc-alt"><span class="en">Or call </span><span class="es">O llame al </span><a href="'+TELH+'">'+TEL+'</a></p>'+
   '<div id="dc-order-status" class="dc-order-status" hidden></div>';
  f.innerHTML=html;
- // Fix milk/syrup option labels for ES via rebuild on lang - keep EN labels in select for simplicity; OK for v1
+
  f.onclick=function(e){
   var b=e.target.closest('button'); if(!b)return;
   if(b.dataset.act){var id=b.dataset.id;qty[id]=Math.max(0,(qty[id]||0)+(b.dataset.act==='+'?1:-1));document.getElementById('q-'+id).textContent=qty[id];refreshTotal();}
